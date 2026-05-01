@@ -1,0 +1,5 @@
+node_modules/
+.insp/
+PLAN.md
+*.log
+.DS_Store

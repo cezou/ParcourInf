@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fiche formation - Université Paris-Panthéon-Assas (75) - Licence - Droit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marianne:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-france:#000091;
+    --blue-france-hover:#1212ff;
+    --blue-france-925:#e3e3fd;
+    --blue-france-950:#ececfe;
+    --red-marianne:#e1000f;
+    --grey-50:#161616;
+    --grey-200:#3a3a3a;
+    --grey-425:#666666;
+    --grey-625:#929292;
+    --grey-850:#dddddd;
+    --grey-925:#eeeeee;
+    --grey-950:#f6f6f6;
+    --grey-1000:#ffffff;
+    --green-emeraude:#297254;
+    --green-emeraude-925:#c3fad5;
+    --yellow-tournesol-925:#feecc2;
+    --info:#0063cb;
+    --info-bg:#e8edff;
+    --warning:#b34000;
+    --warning-bg:#ffe9e6;
+    --success:#18753c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Marianne","Arial",sans-serif;
+    color:var(--grey-50);
+    background:#fff;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue-france);text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:var(--blue-france-hover)}
+  button{font-family:inherit;cursor:pointer}
+  h1,h2,h3,h4{font-weight:700;color:var(--grey-50);margin:0 0 .8em}
+  h1{font-size:2rem;line-height:1.2}
+  h2{font-size:1.5rem;color:var(--blue-france)}
+  h3{font-size:1.15rem}
+  h4{font-size:1rem}
+  p{margin:0 0 1em}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* République française bandeau */
+  .rf-bandeau{background:#fff;border-bottom:1px solid var(--grey-925);padding:8px 0}
+  .rf-bandeau .container{display:flex;align-items:center;gap:16px}
+  .rf-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--grey-50)}
+  .rf-flag{
+    width:54px;height:38px;
+    background:linear-gradient(to right,#000091 33.33%,#fff 33.33%,#fff 66.66%,#e1000f 66.66%);
+    flex:none;
+  }
+  .rf-text{font-size:.78rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+
+  /* Header */
+  .site-header{background:#fff;border-bottom:1px solid var(--grey-925);padding:14px 0}
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .site-brand{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit}
+  .logo-crop{
+    width:260px;height:90px;
+    background-image:url('assets/parcourpro.png');
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:125% auto;
+    flex:none;
+  }
+  .site-brand-baseline{display:none}
+  .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:0;border:none;
+    font-size:.95rem;font-weight:500;
+    background:var(--blue-france);color:#fff;text-decoration:none;
+    transition:background .12s;
+  }
+  .btn:hover{background:var(--blue-france-hover);color:#fff}
+  .btn--secondary{background:transparent;color:var(--blue-france);box-shadow:inset 0 0 0 1px var(--blue-france)}
+  .btn--secondary:hover{background:var(--blue-france-925);color:var(--blue-france)}
+  .btn--tertiary{background:transparent;color:var(--blue-france);padding:8px 12px}
+  .btn--tertiary:hover{background:var(--blue-france-925)}
+  .btn--sm{padding:4px 10px;font-size:.85rem}
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:0;
+    background:transparent;color:var(--blue-france);
+    box-shadow:inset 0 0 0 1px var(--blue-france);border:none;
+  }
+  .icon-btn:hover{background:var(--blue-france-925)}
+
+  /* Breadcrumb */
+  .breadcrumb{background:var(--grey-950);padding:14px 0;font-size:.92rem}
+  .breadcrumb a{color:var(--blue-france)}
+  .breadcrumb-arrow{margin-right:6px}
+
+  /* Hero / carte d'identité */
+  .hero{
+    position:relative;
+    padding:48px 0 56px;
+    background:
+      linear-gradient(180deg, rgba(246,246,246,0.86) 0%, rgba(246,246,246,0.94) 100%),
+      url('assets/pantheon.jpg') center/cover no-repeat;
+    border-bottom:1px solid var(--grey-925);
+  }
+  .hero-wrap{position:relative;display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+  .hero h1{margin-bottom:8px}
+  .hero .institution{color:var(--grey-200);font-size:1.05rem;margin-bottom:6px;font-weight:500}
+  .hero .lead{color:var(--grey-200);max-width:60ch;margin-top:18px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;font-size:.82rem;font-weight:500;
+    background:var(--blue-france-925);color:var(--blue-france);
+    border-radius:0;
+  }
+  .tag--green{background:var(--green-emeraude-925);color:var(--green-emeraude)}
+  .tag--yellow{background:var(--yellow-tournesol-925);color:#7a4f00}
+
+  .id-card{
+    background:#fff;border:1px solid var(--grey-925);
+    padding:24px;
+  }
+  .id-card h2{font-size:1.05rem;color:var(--grey-50);margin-bottom:16px;border-bottom:2px solid var(--blue-france);padding-bottom:8px;display:inline-block}
+  .id-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--grey-925);font-size:.94rem}
+  .id-row:last-child{border-bottom:0}
+  .id-row .lbl{color:var(--grey-200)}
+  .id-row .val{color:var(--grey-50);font-weight:500;text-align:right}
+  .id-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+
+  /* Tabs */
+  .tabs-nav{background:#fff;border-bottom:2px solid var(--grey-925);position:sticky;top:0;z-index:10}
+  .tabs-nav-inner{display:flex;overflow-x:auto;gap:0}
+  .tab-btn{
+    flex:none;padding:18px 22px;
+    background:transparent;border:none;border-bottom:3px solid transparent;
+    color:var(--grey-200);font-size:.95rem;font-weight:500;
+    text-align:left;line-height:1.3;
+    border-radius:0;cursor:pointer;
+    transition:background .12s,color .12s,border-color .12s;
+  }
+  .tab-btn:hover{background:var(--grey-950);color:var(--blue-france)}
+  .tab-btn[aria-selected="true"]{
+    color:var(--blue-france);font-weight:700;
+    border-bottom-color:var(--blue-france);
+    background:var(--grey-950);
+  }
+  .tabs-arrows{display:flex;justify-content:space-between;padding:24px 0 0}
+  .tabs-arrows .btn--secondary{display:inline-flex}
+
+  .tabpanel{padding:32px 0 56px;display:none}
+  .tabpanel.is-active{display:block}
+  .panel-grid{display:grid;grid-template-columns:1fr;gap:24px}
+
+  section.block{
+    background:#fff;border:1px solid var(--grey-925);
+    padding:28px;
+  }
+  section.block + section.block{margin-top:0}
+  .block h2{margin-bottom:16px}
+  .block h3{color:var(--blue-france);margin-top:8px}
+
+  /* Callout */
+  .callout{
+    background:var(--grey-950);
+    border-left:4px solid var(--blue-france);
+    padding:20px 24px;margin:20px 0;
+  }
+  .callout h3{color:var(--blue-france);margin:0 0 8px}
+  .callout--info{background:var(--info-bg);border-left-color:var(--info)}
+  .callout--info h3{color:var(--info)}
+  .callout--warn{background:var(--warning-bg);border-left-color:var(--warning)}
+  .callout--warn h3{color:var(--warning)}
+  .callout p:last-child{margin-bottom:0}
+
+  /* Accordion */
+  .accordion{border-top:1px solid var(--grey-925)}
+  .accordion-item{border-bottom:1px solid var(--grey-925)}
+  .accordion-btn{
+    width:100%;text-align:left;background:#fff;border:none;
+    padding:18px 0;font-size:1.02rem;font-weight:500;color:var(--grey-50);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .accordion-btn:hover{color:var(--blue-france)}
+  .accordion-btn .chev{
+    width:14px;height:14px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+    transform:rotate(45deg);transition:transform .2s;flex:none;
+  }
+  .accordion-btn[aria-expanded="true"] .chev{transform:rotate(-135deg)}
+  .accordion-panel{display:none;padding:0 0 20px;color:var(--grey-200)}
+  .accordion-panel.is-open{display:block}
+
+  /* Stats / cards */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+  .stat-card{
+    background:#fff;border:1px solid var(--grey-925);padding:22px;
+  }
+  .stat-card .stat-value{font-size:2.4rem;font-weight:900;color:var(--blue-france);line-height:1}
+  .stat-card .stat-label{color:var(--grey-200);margin-top:8px;font-size:.95rem}
+  .stat-card .stat-help{margin-top:10px;font-size:.85rem;color:var(--grey-425)}
+
+  /* Criteria */
+  .crit-section{margin-top:24px}
+  .crit-row{
+    display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:center;
+    padding:14px 0;border-bottom:1px solid var(--grey-925);
+  }
+  .crit-row:last-child{border-bottom:0}
+  .crit-name{font-size:.97rem}
+  .crit-bars{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+  .crit-bars .bar{width:18px;height:18px;background:var(--grey-925)}
+  .crit-bars .bar.on{background:var(--blue-france)}
+  .crit-bars .lvl{font-size:.78rem;color:var(--grey-425);margin-right:6px;white-space:nowrap}
+
+  /* Calendar list */
+  .timeline{list-style:none;padding:0;margin:0}
+  .timeline li{
+    display:grid;grid-template-columns:140px 1fr;gap:18px;
+    padding:16px 0;border-bottom:1px solid var(--grey-925);
+  }
+  .timeline li:last-child{border-bottom:0}
+  .timeline .date{
+    background:var(--blue-france-925);color:var(--blue-france);
+    padding:8px 12px;font-weight:700;font-size:.88rem;text-align:center;
+    align-self:start;
+  }
+  .timeline strong{display:block;margin-bottom:4px}
+  .timeline p{margin:0;color:var(--grey-200);font-size:.95rem}
+
+  /* Bullet lists */
+  .clean-list{padding-left:20px;margin:0 0 1em}
+  .clean-list li{margin-bottom:6px}
+
+  /* Two-column inside panel */
+  .two-col{display:grid;grid-template-columns:1.4fr .9fr;gap:24px}
+  @media (max-width:1020px){
+    .hero-wrap{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .container{padding:0 16px}
+    h1{font-size:1.6rem}
+    .site-header .container{flex-wrap:wrap}
+    .site-brand img{height:50px}
+    .crit-row{grid-template-columns:1fr}
+    .crit-bars{justify-content:flex-start}
+    .timeline li{grid-template-columns:1fr}
+  }
+
+  /* Footer */
+  footer.site-footer{
+    background:#fff;border-top:1px solid var(--grey-925);
+    padding:36px 0 24px;margin-top:40px;
+  }
+  .footer-top{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--grey-925)}
+  .footer-rf{display:flex;gap:16px;align-items:center}
+  .footer-rf .rf-flag{width:64px;height:46px}
+  .footer-rf p{margin:0;font-size:.85rem;color:var(--grey-200);max-width:48ch}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;font-size:.88rem}
+  .footer-links a{color:var(--grey-200);text-decoration:none}
+  .footer-links a:hover{text-decoration:underline}
+  .footer-bottom{font-size:.82rem;color:var(--grey-425);padding-top:8px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="#" aria-label="Accueil Parcourpro">
+      <span class="logo-crop" role="img" aria-label="Parcourpro"></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Rechercher une formation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Ajouter aux favoris">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Partager">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      </button>
+      <a class="btn btn--secondary" href="#">Se connecter</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-wrap">
+    <div>
+      <p class="institution">Université Paris-Panthéon-Assas (75)</p>
+      <h1>Licence - Droit</h1>
+      <div class="hero-tags">
+        <span class="tag">Établissement public</span>
+        <span class="tag tag--green">Formation non sélective</span>
+        <span class="tag tag--yellow">Formation ouvrant droit aux bourses</span>
+      </div>
+      <p class="lead">
+        Première faculté de droit de France, héritière directe de la faculté de droit de Paris fondée en 1271,
+        Paris-Panthéon-Assas est aujourd'hui l'établissement le plus réputé pour la formation des juristes :
+        une excellence académique reconnue, un corps professoral d'envergure internationale, le plus large réseau
+        d'anciens élèves dans la magistrature, le barreau et la haute fonction publique. Sa licence en droit
+        forme, en trois ans, des juristes rigoureux, cultivés et opérationnels, et constitue la voie d'accès
+        privilégiée aux meilleurs masters et grandes écoles juridiques du pays.
+      </p>
+    </div>
+    <aside class="id-card" aria-labelledby="id-card-title">
+      <h2 id="id-card-title">Carte d'identité</h2>
+      <div class="id-row"><span class="lbl">Type d'établissement</span><span class="val">Public</span></div>
+      <div class="id-row"><span class="lbl">Diplôme délivré</span><span class="val">Licence — Diplôme national contrôlé par l'État</span></div>
+      <div class="id-row"><span class="lbl">Capacité d'accueil 2026</span><span class="val">2 100 places</span></div>
+      <div class="id-row"><span class="lbl">Vœux confirmés en 2025</span><span class="val">14 372</span></div>
+      <div class="id-row"><span class="lbl">Apprentissage</span><span class="val">Non proposé en L1</span></div>
+      <div class="id-row"><span class="lbl">Académie</span><span class="val">Paris</span></div>
+      <div class="id-actions">
+        <button class="btn btn--sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg>
+          Ajouter aux favoris
+        </button>
+        <button class="btn btn--secondary btn--sm">Partager</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<nav class="tabs-nav" aria-label="Sections de la fiche">
+  <div class="container">
+    <div class="tabs-nav-inner" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1">Découvrir la formation et ses caractéristiques</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2">Comprendre les critères d'analyse des candidatures</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3">Consulter les modalités de candidature</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-4" id="tab-4">Visualiser les chiffres d'accès à la formation</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-5" id="tab-5">Poursuivre ses études et connaître les débouchés</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-6" id="tab-6">Contacter et échanger avec l'établissement</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1 -->
+  <section class="tabpanel is-active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+    <div class="two-col">
+      <div>
+        <section class="block">
+          <h2>Présentation de la formation</h2>
+          <p>
+            La Licence en Droit est une formation universitaire de trois ans (six semestres) qui apporte aux
+            étudiants l'ensemble des connaissances fondamentales nécessaires à la compréhension des règles
+            juridiques et de leur application. Elle vise à développer le raisonnement juridique, la rigueur
+            d'analyse, la qualité d'expression écrite et orale, ainsi que la culture générale indispensable
+            à l'exercice des métiers du droit.
+          </p>
+          <p>
+            La première année est consacrée aux enseignements fondamentaux : introduction générale au droit,
+            droit constitutionnel, droit civil (droit des personnes, de la famille), histoire du droit et des
+            institutions. Les deuxième et troisième années approfondissent le droit privé et le droit public
+            (droit administratif, droit des obligations, droit pénal, droit des affaires, droit international,
+            droit européen) et ouvrent à des choix d'options préparant la spécialisation en master.
+          </p>
+          <p>
+            Les enseignements en langues vivantes (anglais juridique notamment) et en méthodologie sont
+            assurés dès la L1 afin d'accompagner la progression de l'étudiant et de favoriser son insertion
+            dans les masters les plus exigeants ou dans les concours administratifs.
+          </p>
+          <p>
+            Pour en savoir plus sur le contenu détaillé, consulter
+            <a href="#" rel="noopener">la fiche de l'offre de formation de l'établissement</a>.
+          </p>
+
+          <h3>Frais de scolarité</h3>
+          <p style="color:var(--grey-200);font-size:.9rem"><em>Sauf indication contraire, les sommes indiquées sont en euros et données à titre indicatif pour l'année universitaire 2025-2026.</em></p>
+          <div class="id-row"><span class="lbl">Étudiants boursiers de l'enseignement supérieur</span><span class="val">0 €</span></div>
+          <div class="id-row"><span class="lbl">Étudiants non boursiers</span><span class="val">175 €</span></div>
+          <div class="id-row"><span class="lbl">Contribution Vie Étudiante et de Campus (CVEC)</span><span class="val">103 €</span></div>
+          <p style="margin-top:14px;font-size:.92rem;color:var(--grey-200)">
+            La CVEC est due, sauf cas d'exonération, par chaque étudiant avant l'inscription administrative.
+            <a href="#">Plus d'informations sur la CVEC</a>.
+          </p>
+
+          <div class="callout callout--info">
+            <h3>Information : Bourses de l'enseignement supérieur</h3>
+            <p>
+              L'inscription dans cette formation permet de demander une bourse sous conditions de critères
+              sociaux à l'aide du Dossier Social Étudiant (DSE), à constituer en ligne sur la plateforme du Crous
+              entre janvier et mai précédant la rentrée.
+            </p>
+          </div>
+        </section>
+
+        <section class="block" style="margin-top:24px">
+          <h2>Organisation de la formation</h2>
+          <div class="accordion">
+            <div class="accordion-item">
+              <button class="accordion-btn" aria-expanded="false">Langues et options<span class="chev"></span></button>
+              <div class="accordion-panel">
+                <p><strong>Langue vivante 1 obligatoire :</strong> anglais (niveau attendu B2).</p>
+                <p><strong>Langue vivante 2 (optionnelle) :</strong> allemand, espagnol, italien, portugais, russe, chinois ou arabe (selon ouverture des groupes).</p>
+                <p><strong>Niveau de français requis pour s'inscrire à la formation :</strong> C1.</p>
+                <p>Des enseignements optionnels d'ouverture (histoire des idées politiques, science politique, économie, sociologie du droit) sont proposés à partir du semestre 2.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-btn" aria-expanded="false">Aménagement pour les publics ayant un profil particulier<span class="chev"></span></button>
+              <div class="accordion-panel">
+                <p><strong>Sportifs et artistes de haut niveau :</strong> aménagement de la scolarité, de l'emploi du temps et des examens sur présentation des justificatifs.</p>
+                <p><strong>Étudiants en situation de handicap :</strong> accompagnement personnalisé par la Mission handicap de l'établissement (aménagement des examens, aides techniques, soutien pédagogique).</p>
+                <p><strong>Étudiants salariés et chargés de famille :</strong> régime spécial d'études et dispense d'assiduité possibles.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-btn" aria-expanded="false">Modalités pédagogiques<span class="chev"></span></button>
+              <div class="accordion-panel">
+                <p>Cours magistraux en amphithéâtre complétés de travaux dirigés en petits groupes (≈ 25 étudiants).
+                Évaluation par contrôle continu et examens terminaux semestriels. Volume horaire indicatif : environ 500 heures par année.</p>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:18px"><a href="#">Voir la fiche Onisep de la Licence Droit</a></p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="block">
+          <h2>Repères</h2>
+          <div class="id-row"><span class="lbl">Durée</span><span class="val">3 ans (6 semestres)</span></div>
+          <div class="id-row"><span class="lbl">Crédits ECTS</span><span class="val">180</span></div>
+          <div class="id-row"><span class="lbl">Volume horaire annuel</span><span class="val">≈ 500 h</span></div>
+          <div class="id-row"><span class="lbl">Stage</span><span class="val">Optionnel en L3</span></div>
+          <div class="id-row"><span class="lbl">Mobilité internationale</span><span class="val">Erasmus+ / accords bilatéraux</span></div>
+        </section>
+
+        <section class="block" style="margin-top:24px">
+          <h2>Compétences développées</h2>
+          <ul class="clean-list">
+            <li>Maîtrise du vocabulaire et des concepts juridiques</li>
+            <li>Analyse et qualification d'une situation de fait</li>
+            <li>Recherche documentaire et analyse de jurisprudence</li>
+            <li>Argumentation écrite (commentaire, dissertation, cas pratique)</li>
+            <li>Expression orale et plaidoirie</li>
+            <li>Anglais juridique</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <section class="block">
+      <h2>Critères retenus par la commission d'examen des vœux</h2>
+      <p>L'examen des candidatures est réalisé par une commission interne à l'établissement, conformément
+      aux principes définis par le Cadre national des attendus pour la mention Droit. Le degré d'importance
+      de chaque critère est précisé ci-dessous.</p>
+
+      <div class="crit-section">
+        <h3>Critères généraux</h3>
+        <div class="crit-row">
+          <div class="crit-name">Résultats scolaires (notes obtenues en classes de Première et de Terminale)</div>
+          <div class="crit-bars"><span class="lvl">Essentiel</span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Maîtrise de l'expression écrite en français</div>
+          <div class="crit-bars"><span class="lvl">Essentiel</span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Capacités de raisonnement, d'analyse et de synthèse</div>
+          <div class="crit-bars"><span class="lvl">Très important</span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span><span class="bar"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Niveau en langue vivante 1 (anglais)</div>
+          <div class="crit-bars"><span class="lvl">Important</span><span class="bar on"></span><span class="bar on"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Culture générale, ouverture aux questions juridiques, économiques et sociales</div>
+          <div class="crit-bars"><span class="lvl">Important</span><span class="bar on"></span><span class="bar on"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+      </div>
+
+      <div class="crit-section">
+        <h3>Critères complémentaires</h3>
+        <div class="crit-row">
+          <div class="crit-name">Régularité du travail et progression sur l'année de Terminale</div>
+          <div class="crit-bars"><span class="lvl">Très important</span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span><span class="bar"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Engagements (associatif, citoyen, sportif, artistique)</div>
+          <div class="crit-bars"><span class="lvl">Complémentaire</span><span class="bar on"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+        <div class="crit-row">
+          <div class="crit-name">Cohérence du projet de formation motivé</div>
+          <div class="crit-bars"><span class="lvl">Très important</span><span class="bar on"></span><span class="bar on"></span><span class="bar on"></span><span class="bar"></span></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>Conseils aux candidats</h3>
+        <p>
+          La commission attache une attention particulière à la régularité des résultats et à la qualité
+          de l'expression écrite. Le projet de formation motivé doit être personnel, argumenté et
+          cohérent avec une orientation vers les études juridiques. Aucune spécialité de baccalauréat
+          n'est imposée : la diversité des profils est valorisée dès lors que les attendus sont satisfaits.
+        </p>
+      </div>
+
+      <div class="accordion" style="margin-top:14px">
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Qui analyse les candidatures ?<span class="chev"></span></button>
+          <div class="accordion-panel">
+            <p>Les candidatures sont examinées par une commission d'examen des vœux composée d'enseignants-chercheurs
+            de la mention Droit, présidée par le directeur de la composante. Elle s'appuie sur les éléments du dossier
+            Parcoursup (bulletins, fiche Avenir, projet de formation motivé).</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Comment se déroule l'analyse des candidatures ?<span class="chev"></span></button>
+          <div class="accordion-panel">
+            <p>Chaque dossier fait l'objet d'une lecture individuelle, complétée d'une harmonisation collégiale.
+            Les critères pondérés ci-dessus servent de grille d'analyse. Aucun entretien n'est organisé en première année.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <div class="two-col">
+      <section class="block">
+        <h2>Modalités de candidature</h2>
+        <p>La candidature se dépose exclusivement sur la plateforme nationale aux dates fixées par le calendrier officiel.</p>
+        <h3>Pièces du dossier</h3>
+        <ul class="clean-list">
+          <li>Bulletins scolaires de Première et des deux premiers trimestres de Terminale</li>
+          <li>Fiche Avenir renseignée par l'établissement d'origine</li>
+          <li>Projet de formation motivé (1 500 caractères)</li>
+          <li>Rubrique « Activités et centres d'intérêt » (facultative mais valorisée)</li>
+        </ul>
+        <h3>Examen du dossier</h3>
+        <p>Aucun entretien et aucune épreuve écrite ne sont prévus. La sélection s'opère intégralement sur dossier.</p>
+
+        <div class="callout callout--info">
+          <h3>À noter</h3>
+          <p>Pour les candidats ressortissants étrangers, un niveau de français C1 attesté (DELF, DALF, TCF) est requis avant l'inscription administrative.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Calendrier 2026</h2>
+        <ul class="timeline">
+          <li>
+            <span class="date">20 déc. 2025</span>
+            <div><strong>Ouverture du site d'information</strong><p>Consultation des fiches de formation, simulation des vœux, préparation des candidatures.</p></div>
+          </li>
+          <li>
+            <span class="date">15 janv. 2026</span>
+            <div><strong>Ouverture de la phase d'inscription et de formulation des vœux</strong><p>Création du dossier candidat et saisie des vœux (jusqu'à 10 vœux possibles).</p></div>
+          </li>
+          <li>
+            <span class="date">13 mars 2026</span>
+            <div><strong>Date limite de formulation des vœux</strong><p>Aucun vœu ne peut être ajouté après cette date.</p></div>
+          </li>
+          <li>
+            <span class="date">3 avr. 2026</span>
+            <div><strong>Date limite de finalisation du dossier</strong><p>Dépôt du projet de formation motivé et confirmation des vœux.</p></div>
+          </li>
+          <li>
+            <span class="date">2 juin 2026</span>
+            <div><strong>Phase d'admission principale</strong><p>Réception et acceptation des propositions d'admission.</p></div>
+          </li>
+          <li>
+            <span class="date">11 juill. 2026</span>
+            <div><strong>Phase d'admission complémentaire</strong><p>Pour les candidats sans proposition à l'issue de la phase principale.</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="tabpanel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <section class="block">
+      <h2>Chiffres d'accès et de réussite</h2>
+      <p>Les données ci-dessous sont publiées par le Ministère de l'Enseignement supérieur et de la Recherche
+      et portent sur les promotions les plus récentes pour lesquelles les indicateurs sont consolidés.</p>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-value">62 %</div>
+          <div class="stat-label">Taux de passage en deuxième année</div>
+          <div class="stat-help">Étudiants néo-bacheliers inscrits en L1 et admis en L2 l'année suivante.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value">48 %</div>
+          <div class="stat-label">Taux de réussite en 3 ans</div>
+          <div class="stat-help">Étudiants ayant obtenu la licence en trois ans après leur première inscription en L1.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value">71 %</div>
+          <div class="stat-label">Taux de réussite en 4 ans</div>
+          <div class="stat-help">Étudiants ayant obtenu la licence en trois ou quatre ans.</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-value">87 %</div>
+          <div class="stat-label">Taux d'insertion à 30 mois</div>
+          <div class="stat-help">Diplômés de master Droit en emploi, à 30 mois après l'obtention du diplôme.</div>
+        </article>
+      </div>
+
+      <div class="accordion" style="margin-top:18px">
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Sources des données<span class="chev"></span></button>
+          <div class="accordion-panel">
+            <p>Système d'information SISE — Ministère de l'Enseignement supérieur et de la Recherche.
+            Indicateurs nationaux de réussite en licence ; enquêtes d'insertion professionnelle des diplômés de master.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Note de lecture<span class="chev"></span></button>
+          <div class="accordion-panel">
+            <p>Les taux de réussite tiennent compte des étudiants néo-bacheliers inscrits pour la première fois
+            dans la formation. Le taux d'insertion s'applique aux diplômés de master en emploi salarié à 30 mois,
+            quel que soit le secteur d'activité.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="tabpanel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <div class="two-col">
+      <section class="block">
+        <h2>Poursuite d'études</h2>
+        <p>La licence en droit prépare prioritairement à la poursuite d'études en master, étape indispensable
+        pour accéder à la plupart des professions juridiques réglementées.</p>
+        <ul class="clean-list">
+          <li>Master Droit privé, Droit public, Droit pénal, Droit international</li>
+          <li>Master Droit des affaires, Droit fiscal, Droit social, Droit notarial</li>
+          <li>Master Droit européen, Droit comparé, Droit du numérique</li>
+          <li>École de formation professionnelle des barreaux (CRFPA — examen d'entrée)</li>
+          <li>École nationale de la magistrature (ENM — concours)</li>
+          <li>Instituts d'études politiques (IEP) en admission parallèle</li>
+          <li>Préparations aux concours administratifs (catégorie A)</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Débouchés professionnels</h2>
+        <p>Les métiers du droit sont accessibles principalement après un cursus de master complété, le cas
+        échéant, par un concours ou un examen professionnel.</p>
+        <ul class="clean-list">
+          <li>Avocat (après examen du CRFPA et école d'avocats)</li>
+          <li>Magistrat (après concours de l'ENM)</li>
+          <li>Notaire (après master notarial et stage)</li>
+          <li>Juriste d'entreprise, juriste en cabinet</li>
+          <li>Cadre de la fonction publique d'État, territoriale ou hospitalière</li>
+          <li>Commissaire de justice, greffier, administrateur judiciaire</li>
+          <li>Fiscaliste, conseil en propriété intellectuelle</li>
+          <li>Enseignement supérieur et recherche</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 6 -->
+  <section class="tabpanel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+    <div class="two-col">
+      <section class="block">
+        <h2>Coordonnées de l'établissement</h2>
+        <p><strong>Université Paris-Panthéon-Assas</strong><br/>
+        12 place du Panthéon<br/>
+        75231 Paris Cedex 05</p>
+        <p>
+          <a href="#">Informations sur l'offre de formation</a><br/>
+          <a href="#">Procédures d'admission et inscriptions</a><br/>
+          <a href="#">Accompagnement des étudiants en situation de handicap</a><br/>
+          <a href="#">Service des relations internationales</a>
+        </p>
+
+        <div class="callout">
+          <h3>Sur l'accompagnement pour les situations de handicap</h3>
+          <p>La Mission handicap de l'établissement accompagne tout candidat ou étudiant qui le souhaite, dès la
+          phase d'orientation, pour adapter son parcours, ses examens et son environnement de travail. Une prise
+          de contact en amont de l'inscription est vivement recommandée.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Échanger avec l'établissement</h2>
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">Sur la formation et son organisation<span class="chev"></span></button>
+            <div class="accordion-panel">
+              <p>Service de la scolarité Licence — accueil sur rendez-vous du lundi au vendredi.
+              Réunions d'information dématérialisées proposées en janvier et en mars. Journées portes ouvertes
+              en février.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">Échanger avec un étudiant ambassadeur<span class="chev"></span></button>
+            <div class="accordion-panel">
+              <p>Le réseau des étudiants ambassadeurs propose des échanges en visioconférence ou par messagerie
+              avec des étudiants actuellement inscrits dans la licence, pour répondre aux questions des candidats
+              sur la vie étudiante, le rythme de travail et les choix d'options.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" aria-expanded="false">Vie de campus<span class="chev"></span></button>
+            <div class="accordion-panel">
+              <p>Bibliothèques universitaires spécialisées en droit, salles de travail collaboratives, associations
+              étudiantes (concours d'éloquence, plaidoiries, simulations de procès, journal juridique), services
+              de santé universitaire et de soutien social.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="tabs-arrows" aria-hidden="true">
+    <button class="btn btn--secondary" id="prev-tab">← Section précédente</button>
+    <button class="btn btn--secondary" id="next-tab">Section suivante →</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-rf">
+        <span class="rf-flag" aria-hidden="true"></span>
+        <p>
+          <strong>République Française</strong><br/>
+          Liberté · Égalité · Fraternité
+        </p>
+      </div>
+      <p style="max-width:60ch;color:var(--grey-200);font-size:.9rem;margin:0">
+        Service public d'orientation et d'admission dans l'enseignement supérieur. Les informations affichées
+        sont fournies par les établissements d'enseignement supérieur et mises à jour à chaque campagne annuelle.
+      </p>
+    </div>
+    <nav class="footer-links" aria-label="Liens de pied de page">
+      <a href="#">Accessibilité : non conforme</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Données personnelles</a>
+      <a href="#">Gestion des cookies</a>
+      <a href="#">Conditions générales d'utilisation</a>
+      <a href="#">Plan du site</a>
+      <a href="#">Aide et contact</a>
+    </nav>
+    <p class="footer-bottom">© Parcourpro 2026 — Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function activateTab(idx){
+    tabs.forEach((t,i)=>{
+      const on = i===idx;
+      t.setAttribute('aria-selected', on?'true':'false');
+      panels[i].classList.toggle('is-active', on);
+      if(on) panels[i].removeAttribute('hidden'); else panels[i].setAttribute('hidden','');
+    });
+    window.scrollTo({top: document.querySelector('.tabs-nav').offsetTop - 8, behavior:'smooth'});
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click', ()=>activateTab(i)));
+  document.getElementById('prev-tab').addEventListener('click', ()=>{
+    const cur = tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+    activateTab((cur-1+tabs.length)%tabs.length);
+  });
+  document.getElementById('next-tab').addEventListener('click', ()=>{
+    const cur = tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+    activateTab((cur+1)%tabs.length);
+  });
+
+  // Accordions
+  document.querySelectorAll('.accordion-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const open = btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded', open?'false':'true');
+      btn.nextElementSibling.classList.toggle('is-open', !open);
+    });
+  });
+</script>
+</body>
+</html>
